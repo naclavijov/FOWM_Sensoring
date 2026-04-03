@@ -1,0 +1,111 @@
+# FOWM Benchmark Configuration File
+# ============================================================================
+# Execution Mode
+# ============================================================================
+# Options: 'perturbations_only', 'sensor_faults_only', 'full'
+execution_mode: 'full'
+
+
+# ============================================================================
+# Phase 3: Process Perturbations (S0-S9)
+# ============================================================================
+perturbations:
+  run: true
+  parallel: true
+  num_processes: null  # null = auto (cpu_count or 4)
+  
+  # Which scenarios to generate (null = all)
+  scenarios: null
+  # scenarios: ['S0_Baseline', 'S1_ChokeStepClose', 'S2_ChokeStepOpen']
+  
+  # Skip if CSV already exists
+  skip_existing: false
+  
+  # Generate visualizations
+  visualize: true
+  
+  # Configuration
+  duration_hours: 290
+  timestep_seconds: 6
+  transient_skip_steps: 200
+
+
+# ============================================================================
+# Phase 4: Sensor Fault Injection
+# ============================================================================
+sensor_faults:
+  run: true
+  parallel: true
+  num_processes: null  # null = auto
+  
+  # Which scenarios to process (null = all perturbation scenarios)
+  scenarios: null
+  # scenarios: ['S0_Baseline', 'S1_ChokeStepClose']
+  
+  # Which sensors to fault (null = all defined sensors)
+  sensors: null
+  # sensors: ['PDG', 'TPT', 'Ptop']
+  
+  # Severity levels to generate
+  severity_levels: ['Mild', 'Moderate', 'Severe']
+  
+  # Fault timing (hours into simulation)
+  onset_hour: 100
+  duration_hour: 48
+  
+  # Visualization
+  visualize: true
+  visualization_style: 'enhanced'  # 'standard' or 'enhanced'
+  max_visualizations: null  # null = visualize all
+  
+  # Output report
+  generate_report: true
+
+
+# ============================================================================
+# Well Configuration
+# ============================================================================
+well:
+  well_name: 'RO-66'
+  well_type: 'subsea_deepwater'
+  
+  # Operating conditions
+  base_choke_fraction: 0.08
+  base_wgc_rate_kg_per_day: 165000
+  base_separator_pressure_pa: 1013250
+  base_reservoir_pressure_pa: 22500000  # 225 bar
+  
+  # Fluid properties
+  bsw_percent: 13.04
+  alpha_gr: 0.0188
+  rho_mres: 900
+
+
+# ============================================================================
+# Output Directories
+# ============================================================================
+output_directories:
+  base: './outputs'
+  perturbations: './outputs/perturbations'
+  sensor_faults: './outputs/sensor_faults'
+  visualizations: './outputs/sensor_faults/visualization'
+
+
+# ============================================================================
+# Visualization Configuration
+# ============================================================================
+visualization:
+  style: 'enhanced'  # 'standard' or 'enhanced'
+  dpi: 100
+  figsize: [14, 8]
+  font_size: 10
+  line_width: 1.5
+
+
+# ============================================================================
+# Logging Configuration
+# ============================================================================
+logging:
+  level: 'INFO'  # DEBUG, INFO, WARNING, ERROR
+  file: null     # null = console only, or specify file path
+  verbose: true
